@@ -9,7 +9,7 @@ import (
 func main() {
 	kt, err := keytab.Load("./keytabs/eka-vm-uxm911.keytab")
 	if err != nil {
-		panic("Oops!")
+		panic(err)
 	}
 	fmt.Println(kt)
 }
