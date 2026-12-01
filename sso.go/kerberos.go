@@ -31,10 +31,19 @@ func main() {
 
 	// Set up handler mappings wrapping in the SPNEGOKRB5Authenticate handler wrapper
 	mux := http.NewServeMux()
-	mux.Handle("/", spnego.SPNEGOKRB5Authenticate(th, kt, service.Logger(l), service.SessionManager(NewSessionMgr("gokrb5"))))
+	mux.Handle("/sso", spnego.SPNEGOKRB5Authenticate(th, kt, service.Logger(l), service.SessionManager(NewSessionMgr("gokrb5"))))
+	mux.HandleFunc("/", home)
 
 	// Start up the web server
 	log.Fatal(http.ListenAndServe(port, mux))
+}
+
+func home(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusOK)
+	fmt.Fprintf(w, `<h1>Kerberos SSO</h1>
+<li><a href="/sso">Authorize</a>!
+<hr>
+<li><a href="https://github.com/jcmturner/gokrb5">gokrb5</a>`)
 }
 
 func testAppHandler(w http.ResponseWriter, r *http.Request) {
