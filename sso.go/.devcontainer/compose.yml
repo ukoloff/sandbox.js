@@ -10,6 +10,8 @@ services:
     command:
       - sleep
       - infinity
+    ports:
+      - 80:80
     depends_on:
       sidecar:
         condition: service_completed_successfully
