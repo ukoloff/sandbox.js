@@ -13,3 +13,7 @@ ktpass +answer -princ "HTTP/EKA-VM-UXM00011.snr.tmk.group@SNR.TMK.GROUP" -ptype 
 Get-ADComputer $c | Move-ADObject -TargetPath 'OU=test,OU=АО \"УЗХМ\",OU=PC-NB,OU=Computer Accounts,OU=SinaraGroup,DC=snr,DC=tmk,DC=group'
 Get-ADComputer $c -Properties servicePrincipalName,userPrincipalName,msDS-KeyVersionNumber
 ```
+
+## Develop in VSCode
+Command
+`Dev Containers: Open Folder in Container...`
