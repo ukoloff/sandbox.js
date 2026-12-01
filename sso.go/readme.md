@@ -17,3 +17,8 @@ Get-ADComputer $c -Properties servicePrincipalName,userPrincipalName,msDS-KeyVer
 ## Develop in VSCode
 Command
 `Dev Containers: Open Folder in Container...`
+
+To copy keytab(s):
+```powershell
+mise run create
+```

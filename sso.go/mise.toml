@@ -1,0 +1,7 @@
+[tasks.create]
+dir = ".devcontainer"
+run = [
+  "docker compose create",
+  "docker compose start sidecar",
+  "docker compose cp ../keytabs/. sidecar:/repo/sso.go/keytabs/.",
+]
