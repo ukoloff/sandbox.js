@@ -10,6 +10,11 @@ router.use((req, res) => {
     sso: req.sso,
   })
 })
+
+app.use((req, res, next) => {
+   res.setHeader('x-clacks-overhead', 'GNU Terry Pratchett')
+   next()
+})
 app.use('/sso', router)
 app.use('/', (req, res) => {
   res.type('html')
