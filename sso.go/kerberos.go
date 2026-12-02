@@ -57,11 +57,16 @@ func testAppHandler(w http.ResponseWriter, r *http.Request) {
 <li>User's realm: %s</li>
 <li>Authn time: %v</li>
 <li>Session ID: %s</li>
-<ul>
-</html>`,
+</ul>
+`,
 		creds.UserName(),
 		creds.Domain(),
 		creds.AuthTime(),
 		creds.SessionID(),
 	)
+	fmt.Fprintf(w, "Authz Attributes (Group Memberships):<ul>")
+	for _, s := range creds.AuthzAttributes() {
+		fmt.Fprintf(w, "<li>%v</li>\n", s)
+	}
+	fmt.Fprint(w, "</ul>\n")
 }
