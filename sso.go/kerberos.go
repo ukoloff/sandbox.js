@@ -31,7 +31,7 @@ func main() {
 
 	// Set up handler mappings wrapping in the SPNEGOKRB5Authenticate handler wrapper
 	mux := http.NewServeMux()
-	mux.Handle("/sso", spnego.SPNEGOKRB5Authenticate(th, kt, service.Logger(l), service.SessionManager(NewSessionMgr("gokrb5"))))
+	mux.Handle("/sso", spnego.SPNEGOKRB5Authenticate(th, kt, service.Logger(l) /*, service.SessionManager(NewSessionMgr("gokrb5"))*/))
 	mux.HandleFunc("/", home)
 
 	// Start up the web server
