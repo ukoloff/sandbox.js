@@ -65,17 +65,17 @@ func testAppHandler(w http.ResponseWriter, r *http.Request) {
 		creds.AuthTime(),
 		creds.SessionID(),
 	)
-	fmt.Fprintf(w, "Authz Attributes (Group Memberships):<ul>")
+	fmt.Fprintf(w, "<details><summary>Authz Attributes (Group Memberships)</summary><ul>")
 	for _, s := range creds.AuthzAttributes() {
 		fmt.Fprintf(w, "<li>%v</li>\n", s)
 	}
-	fmt.Fprint(w, "</ul>\n")
+	fmt.Fprint(w, "</ul></details>\n")
 
 	if ADCredsJSON, ok := creds.Attributes()[credentials.AttributeKeyADCredentials]; ok {
 		//ADCreds := new(credentials.ADCredentials)
 		ADCreds := ADCredsJSON.(credentials.ADCredentials)
 
-		fmt.Fprintf(w, "AD Attributes:<ul>")
+		fmt.Fprintf(w, "<details><summary>AD Attributes</summary><ul>")
 
 		//err := json.Unmarshal(aj, ADCreds)
 		//if err == nil {
@@ -91,7 +91,7 @@ func testAppHandler(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(w, "<li>LogonServer: %v</li>\n", ADCreds.LogonServer)
 		fmt.Fprintf(w, "<li>LogonDomainName: %v</li>\n", ADCreds.LogonDomainName)
 		fmt.Fprintf(w, "<li>LogonDomainID: %v</li>\n", ADCreds.LogonDomainID)
-		fmt.Fprint(w, "</ul>\n")
+		fmt.Fprint(w, "</ul></details>\n")
 		//}
 	}
 }
