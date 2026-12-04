@@ -18,7 +18,7 @@ services:
         condition: service_completed_successfully
     environment:
       HTTPS_PROXY: http://awg.ekb.ru:3128
-      KEYTAB: /keytabs/eka-vm-uxm00011.keytab
+      KEYTAB: /keytabs/dckr02.keytab
 
   sidecar:
     image: ukoloff/sidecar:js
