@@ -21,7 +21,7 @@ func main() {
 	// Create logger
 	l := log.New(os.Stderr, "GOKRB5 Service: ", log.Ldate|log.Ltime|log.Lshortfile)
 
-	kt, err := keytab.Load("./sso.go/keytabs/eka-vm-uxm00011.keytab")
+	kt, err := keytab.Load("../keytabs/eka-vm-uxm00011.keytab")
 	if err != nil {
 		panic(err)
 	}
