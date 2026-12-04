@@ -23,6 +23,8 @@ func main() {
 
 	kt, err := keytab.Load("../keytabs/eka-vm-uxm00011.keytab")
 	if err != nil {
+		dir, err := os.Getwd()
+		fmt.Println("Running in:", dir)
 		panic(err)
 	}
 	fmt.Println(kt)
