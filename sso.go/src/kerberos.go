@@ -19,7 +19,12 @@ func main() {
 	// Create logger
 	l := log.New(os.Stderr, "GOKRB5 Service: ", log.Ldate|log.Ltime|log.Lshortfile)
 
-	kt, err := keytab.Load("../keytabs/eka-vm-uxm00011.keytab")
+	ktab := os.Getenv("KEYTAB")
+	if ktab == "" {
+		ktab = "../keytabs/eka-vm-uxm00011.keytab"
+	}
+
+	kt, err := keytab.Load(ktab)
 	if err != nil {
 		dir, err := os.Getwd()
 		fmt.Println("Running in:", dir)
