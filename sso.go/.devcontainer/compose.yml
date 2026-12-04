@@ -5,6 +5,7 @@ services:
     image: ukoloff/dev:go
     volumes:
       - repo:/repo
+      - keytabs:/keytabs
     working_dir: /repo
     init: true
     command:
@@ -15,6 +16,8 @@ services:
     depends_on:
       sidecar:
         condition: service_completed_successfully
+    environment:
+      HTTPS_PROXY: http://awg.ekb.ru:3128
 
   sidecar:
     image: ukoloff/sidecar:js
@@ -26,3 +29,4 @@ services:
 
 volumes:
   repo:
+  keytabs:
