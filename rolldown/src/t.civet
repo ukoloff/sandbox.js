@@ -1,4 +1,4 @@
-export default function template()
+export default function template
   div
     class: 'klass'
     'Preved '

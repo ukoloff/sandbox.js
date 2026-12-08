@@ -1,5 +1,5 @@
 wo from without
-{prettify} from htmlfy
+{ prettify } from htmlfy
 me from ./world.civet
 t from ./t.civet
 
