@@ -1,0 +1,33 @@
+name: sso.go
+
+services:
+  go:
+    image: ukoloff/dev:go
+    volumes:
+      - repo:/repo
+      - keytabs:/keytabs
+    working_dir: /repo
+    init: true
+    command:
+      - sleep
+      - infinity
+    ports:
+      - 80:80
+    depends_on:
+      sidecar:
+        condition: service_completed_successfully
+    environment:
+      HTTPS_PROXY: http://awg.ekb.ru:3128
+      KEYTAB: /keytabs/dckr02.keytab
+
+  sidecar:
+    image: ukoloff/sidecar:js
+    volumes:
+      - repo:/repo
+    working_dir: /repo
+    environment:
+      SIDECAR_GIT_URL: ukoloff/sandbox.js/sso.go?dev=1#sso.go
+
+volumes:
+  repo:
+  keytabs:

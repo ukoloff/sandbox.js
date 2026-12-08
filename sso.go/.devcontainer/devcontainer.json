@@ -1,0 +1,17 @@
+// For format details, see https://aka.ms/devcontainer.json
+{
+  "name": "sso.go",
+  "dockerComposeFile": "./compose.yml",
+  "service": "go",
+  "workspaceFolder": "/repo",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "EditorConfig.EditorConfig",
+        "fabiospampinato.vscode-open-in-github",
+        "golang.go",
+        "mhutchie.git-graph"
+      ]
+    }
+  }
+}

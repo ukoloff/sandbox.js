@@ -1,0 +1,6 @@
+[tasks.create]
+dir = ".devcontainer"
+run = [
+  "docker compose create",
+  "docker compose cp ../keytabs/. go:/keytabs/.",
+]
