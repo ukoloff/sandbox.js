@@ -13,6 +13,7 @@
   "type": "module",
   "devDependencies": {
     "@danielx/civet": "^0.11.17",
+    "htmlfy": "^1.1.0",
     "rolldown": "^1.4.0",
     "without": "^1.2.3"
   }

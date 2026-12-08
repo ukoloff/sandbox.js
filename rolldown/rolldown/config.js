@@ -4,7 +4,7 @@ import civetRolldownPlugin from '@danielx/civet/rolldown'
 export default defineConfig({
   input: 'src',
   output: {
-    file: 'out/bundle.js',
+    file: 'out/index.js',
     minify: !true,
   },
   resolve: {
