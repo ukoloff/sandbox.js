@@ -12,6 +12,7 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@danielx/civet": "^0.11.17",
     "rolldown": "^1.4.0"
   }
 }
