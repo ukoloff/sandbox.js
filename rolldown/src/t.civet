@@ -2,4 +2,8 @@ export default function template(){
   div
     class: 'klass'
     'Preved'
+    ->
+      text ' '
+      span 'Medved'
+      text '!'
 }
