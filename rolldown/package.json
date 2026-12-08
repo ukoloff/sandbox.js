@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Rollup to Rolldown",
-  "main": "index.js",
+  "main": "src",
   "scripts": {
     "build": "rolldown -c rolldown/config.js"
   },

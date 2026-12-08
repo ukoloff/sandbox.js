@@ -1,1 +1,3 @@
-console.log('Hello, world!')
+import me from './world.js'
+
+console.log(`Hello, ${me}!`)
