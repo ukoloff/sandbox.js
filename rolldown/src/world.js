@@ -1,3 +1,1 @@
-const me = 'world'
-
-export default me
+module.exports = 'world'
