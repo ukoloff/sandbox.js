@@ -5,7 +5,8 @@
   "description": "Rollup to Rolldown",
   "main": "src",
   "scripts": {
-    "build": "rolldown -c rolldown/config.js"
+    "build": "rolldown -c rolldown/config.js",
+    "clint": "clint fix"
   },
   "keywords": [],
   "author": "",
@@ -13,6 +14,7 @@
   "type": "module",
   "devDependencies": {
     "@danielx/civet": "^0.11.17",
+    "civet-clint": "^0.9.1",
     "htmlfy": "^1.1.0",
     "rolldown": "^1.4.0",
     "without": "^1.2.3"
