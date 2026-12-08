@@ -1,0 +1,4 @@
+// import me from './world.js'
+import me from './world.js'
+
+console.log `Hello, ${me}!`
