@@ -5,12 +5,12 @@
   "description": "Rollup to Rolldown",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rolldown -c rolldown/config.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "rolldown": "^1.4.0"
   }
