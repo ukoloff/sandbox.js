@@ -13,15 +13,31 @@ suite('API', $ => {
   })
 
   test('Execute queries', async $ => {
-    let q = await fetch('http://localhost:1433', {
-      method: 'POST',
-      body: JSON.stringify({
-        url: process.env.MSSQL,
-        sql: 'Select 6 * 7 As theAnswer',
-      })
+    let j = await Fire({
+      sql: 'Select 6 * 7 As theAnswer',
     })
-    let j = await q.json()
     assert.equal(j.recordset[0].theAnswer, 42)
   })
 
+  test('Use placeholders', async function () {
+    let j = await Fire({
+      sql: 'Select @a * @b as theAnswer',
+      parameters: {
+        a: 6,
+        b: 7,
+      }
+    })
+    assert.equal(j.recordset[0].theAnswer, 42)
+  })
 })
+
+async function Fire(data) {
+  let q = await fetch('http://localhost:1433', {
+    method: 'POST',
+    body: JSON.stringify({
+      url: process.env.MSSQL,
+      ...data
+    })
+  })
+  return await q.json()
+}

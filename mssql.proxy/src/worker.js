@@ -14,7 +14,7 @@ async function handle(req, res) {
   try {
     const body = await json(req)
     const h = await sql(body.url)
-    const q = h.request()
+    let q = h.request()
     const { parameters } = body
     if (parameters)
       for (const [k, v] of Object.entries(parameters)) {
