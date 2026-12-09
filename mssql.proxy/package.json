@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Web API для доступа к MS SQL.",
-  "main": "index.js",
+  "main": "src",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
