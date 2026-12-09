@@ -6,12 +6,12 @@ import mssql from 'mssql'
 
 suite('SQL', $ => {
 
-  test('Connect to MS SQL', async function (t) {
+  test('Connect to MS SQL', async function () {
     var q = await sql()
 
     let z = await q.query`Select 6 * 7 As theAnswer`
     await q.close()
-    assert(z.recordset[0].theAnswer, 42)
+    assert.equal(z.recordset[0].theAnswer, 42)
   })
 
   test('Use placeholders', async function () {
@@ -20,6 +20,12 @@ suite('SQL', $ => {
       .input('a', mssql.Int, 6)
       .input('b', mssql.Int, 7)
       .query('Select @a * @b as theAnswer')
-    assert(r.recordset[0].theAnswer, 42)
+    assert.equal(r.recordset[0].theAnswer, 42)
+  })
+
+  test('List table', async function () {
+    let h = await sql()
+    let q = await h.query`Select * From tblADComputers`
+    assert(q.recordset.length)
   })
 })
