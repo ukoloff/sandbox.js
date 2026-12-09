@@ -5,12 +5,26 @@ import '../src/env.js'
 
 suite('API', $ => {
   let server
-  before($ => {
+
+  before((t, cb) => {
     server = worker()
+    server.on('listening', cb)
   })
+
   after($ => {
     server.close()
   })
+
+  async function Fire(data) {
+    let q = await fetch(`http://localhost:${server.address().port}`, {
+      method: 'POST',
+      body: JSON.stringify({
+        url: process.env.MSSQL,
+        ...data
+      })
+    })
+    return await q.json()
+  }
 
   test('Execute queries', async $ => {
     let j = await Fire({
@@ -48,14 +62,3 @@ suite('API', $ => {
   })
 
 })
-
-async function Fire(data) {
-  let q = await fetch('http://localhost:1433', {
-    method: 'POST',
-    body: JSON.stringify({
-      url: process.env.MSSQL,
-      ...data
-    })
-  })
-  return await q.json()
-}
