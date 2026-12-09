@@ -29,6 +29,24 @@ suite('API', $ => {
     })
     assert.equal(j.recordset[0].theAnswer, 42)
   })
+
+  test('Use strings', async function () {
+    let txt = 'Превед, medved!'
+    let j = await Fire({
+      sql: 'Select txt As theText, Len(txt) As theLen From (Select @txt as txt) As T',
+      parameters: { txt }
+    })
+    assert.equal(j.recordset[0].theText, txt)
+    assert.equal(j.recordset[0].theLen, txt.length)
+  })
+
+  test('List table', async function () {
+    let j = await Fire({
+      sql: 'Select * From tblADComputers',
+    })
+    assert(j.recordset.length)
+  })
+
 })
 
 async function Fire(data) {
