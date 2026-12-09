@@ -1,3 +1,4 @@
 import './env.js'
+import sql from './sql.js'
 
-console.log(URL.parse(process.env.MSSQL))
+console.log(await sql())
