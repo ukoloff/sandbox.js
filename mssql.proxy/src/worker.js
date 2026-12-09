@@ -16,7 +16,7 @@ async function handle(req, res) {
     const q = h.request()
     const { parameters } = body
     if (parameters)
-      for (const [k, v] of parameters.Entries()) {
+      for (const [k, v] of Object.entries(parameters)) {
         q = q.input(k, v)
       }
     out = await q.query(body.sql)
