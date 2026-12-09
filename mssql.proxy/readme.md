@@ -11,3 +11,11 @@ DEV=1
 WORKERS=2
 PORT=1433
 ```
+
+## Получить папку из репозитория
+В текущую (пустую) папку
+```sh
+git clone -q -n --depth=2 --filter=tree:0 https://github.com/ukoloff/sandbox.js .
+git sparse-checkout set --no-cone /mssql.proxy
+git checkout -q
+```
