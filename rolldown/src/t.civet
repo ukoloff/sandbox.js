@@ -1,0 +1,8 @@
+export default function template
+  div
+    class: 'klass'
+    'Preved '
+    ->
+      span 'Medved'
+    '!'
+  ul -> li "That's all folks!"

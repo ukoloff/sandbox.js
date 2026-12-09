@@ -1,0 +1,11 @@
+wo from without
+{ prettify } from htmlfy
+me from ./world.civet
+t from ./t.civet
+
+console.log `Hello, ${me}!`
+f .= wo t
+console.log f()
+f()
+|> prettify
+|> console.log
