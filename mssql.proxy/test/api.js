@@ -55,10 +55,11 @@ suite('API', $ => {
   })
 
   test('List table', async function () {
+    let N = 27
     let j = await Fire({
-      sql: 'Select * From tblADComputers',
+      sql: `Select Top ${N} * From tblADComputers`,
     })
-    assert(j.recordset.length)
+    assert.equal(j.recordset.length, N)
   })
 
 })

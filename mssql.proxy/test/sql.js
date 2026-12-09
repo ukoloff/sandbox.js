@@ -36,8 +36,8 @@ suite('SQL', $ => {
 
   test('List table', async function () {
     let h = await sql()
-    let q = await h.query`Select * From tblADComputers`
+    let q = await h.query`Select Top 42 * From tblADComputers`
     await h.close()
-    assert(q.recordset.length)
+    assert.equal(q.recordset.length, 42)
   })
 })
