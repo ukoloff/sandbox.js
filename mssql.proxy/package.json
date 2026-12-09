@@ -5,6 +5,7 @@
   "description": "Web API для доступа к MS SQL.",
   "main": "src",
   "scripts": {
+    "start": "node .",
     "test": "node --test"
   },
   "keywords": [],

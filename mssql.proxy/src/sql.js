@@ -1,7 +1,7 @@
 import sql from 'mssql'
 
-export default function () {
-  const dst = URL.parse(process.env.MSSQL)
+export default function (url=process.env.MSSQL) {
+  const dst = URL.parse(url)
   const [domain, user] = decodeURIComponent(dst.username).split(/[\/\\]/)
   return sql.connect({
     domain, user,
