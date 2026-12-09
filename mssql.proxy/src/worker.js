@@ -28,5 +28,5 @@ async function handle(req, res) {
       message: e.message
     }
   }
-  res.json(out)
+  res.end(JSON.stringify(out))
 }
