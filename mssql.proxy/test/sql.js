@@ -20,12 +20,14 @@ suite('SQL', $ => {
       .input('a', mssql.Int, 6)
       .input('b', mssql.Int, 7)
       .query('Select @a * @b as theAnswer')
+    await h.close()
     assert.equal(r.recordset[0].theAnswer, 42)
   })
 
   test('List table', async function () {
     let h = await sql()
     let q = await h.query`Select * From tblADComputers`
+    await h.close()
     assert(q.recordset.length)
   })
 })
