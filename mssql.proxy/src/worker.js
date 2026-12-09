@@ -4,8 +4,9 @@ import mssql from 'mssql'
 import sql from './sql.js'
 
 export default function worker() {
-  createServer(handle)
+  const server = createServer(handle)
     .listen(Number(process.env.PORT) || 1433, 'localhost')
+  return server
 }
 
 async function handle(req, res) {

@@ -1,6 +1,5 @@
 import assert from 'node:assert'
 import { suite, test } from 'node:test'
-import mssql from 'mssql'
 import '../src/env.js'
 import sql from '../src/sql.js'
 
