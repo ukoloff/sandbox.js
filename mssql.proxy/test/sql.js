@@ -24,6 +24,17 @@ suite('SQL', $ => {
     assert.equal(r.recordset[0].theAnswer, 42)
   })
 
+  test('Use strings', async function () {
+    let txt = 'Превед, medved!'
+    let h = await sql()
+    let r = await h.request()
+      .input('txt', mssql.NVarChar, txt)
+      .query('Select txt As theText, Len(txt) As theLen From (Select @txt as txt) As T')
+    await h.close()
+    assert.equal(r.recordset[0].theText, txt)
+    assert.equal(r.recordset[0].theLen, txt.length)
+  })
+
   test('List table', async function () {
     let h = await sql()
     let q = await h.query`Select * From tblADComputers`
