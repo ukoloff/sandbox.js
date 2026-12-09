@@ -1,8 +1,7 @@
 import { defineConfig } from 'rolldown';
 import civetRolldownPlugin from '@danielx/civet/rolldown'
 
-// export default
-defineConfig({
+export default defineConfig({
   input: 'src',
   output: {
     file: 'out/index.js',
