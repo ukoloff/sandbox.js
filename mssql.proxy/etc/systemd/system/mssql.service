@@ -1,0 +1,12 @@
+[Unit]
+Description=MS SQL HTTP API
+After=network.target
+
+[Service]
+ExecStart=node .
+WorkingDirectory=/home/mssql/repo/mssql.proxy
+User=mssql
+Group=mssql
+
+[Install]
+WantedBy=multi-user.target
