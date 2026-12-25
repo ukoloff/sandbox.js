@@ -29,7 +29,7 @@ Add as many `CNAME` as needed.
 
 ```powershell
 $c = 'eka-vm-uxm-d02'
-Remove-ADComputer $c
+Remove-ADComputer $c -Confirm:$false
 New-ADComputer $c -PasswordNeverExpires $true
 ktpass +answer -princ HTTP/dckr02.ekb.ru@SNR.TMK.GROUP -ptype KRB5_NT_SRV_HST -crypto ALL -mapuser "SNR\$c`$" -pass +rndpass -out c:\temp\dckr02.keytab
 Get-ADComputer $c | Move-ADObject -TargetPath 'OU=test,OU=АО \"УЗХМ\",OU=PC-NB,OU=Computer Accounts,OU=SinaraGroup,DC=snr,DC=tmk,DC=group'
