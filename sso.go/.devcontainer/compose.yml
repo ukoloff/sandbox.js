@@ -17,7 +17,7 @@ services:
       sidecar:
         condition: service_completed_successfully
     environment:
-      HTTPS_PROXY: http://awg.ekb.ru:3128
+      # HTTPS_PROXY: http://awg.ekb.ru:3128
       KEYTAB: /keytabs/dckr02.keytab
 
   sidecar:
